@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoRecicla Tech</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">🌍</div>
+    <h1>EcoRecicla</h1>
+    <p>Recicle eletrônicos e salve o planeta!</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <span>🌱 EcoRecicla</span>
+    <span class="coins">🪙 <span id="ecobits">0</span> EcoBits</span>
+  </header>
+  <main>
+    <section class="screen active" id="t-arvore">
+      <h3>Minha Árvore Virtual</h3>
+      <div class="arvore" id="arvore">🌱</div>
+      <p class="info" id="infoArvore">Recicle itens para fazer sua árvore crescer!</p>
+    </section>
+    <section class="screen" id="t-descartar">
+      <h3>Descartar Item</h3>
+      <div class="grid" id="itens"></div>
+      <p class="info" id="infoDescarte">Clique em um item para reciclar.</p>
+    </section>
+    <section class="screen" id="t-pontos">
+      <h3>Pontos de Coleta</h3>
+      <div id="listaPontos"></div>
+    </section>
+    <section class="screen" id="t-loja">
+      <h3>Loja Verde</h3>
+      <div id="listaLoja"></div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="arvore"><span class="ico">🌳</span>Árvore</button>
+    <button data-t="descartar"><span class="ico">♻️</span>Descartar</button>
+    <button data-t="pontos"><span class="ico">📍</span>Pontos</button>
+    <button data-t="loja"><span class="ico">🛍️</span>Loja</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

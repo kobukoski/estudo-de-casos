@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindFlow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">🏝️</div>
+    <h1>MindFlow</h1>
+    <p>Construa sua Ilha da Tranquilidade</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <span>🌿 MindFlow</span>
+    <span class="badge">✨ <span id="energia">0</span></span>
+  </header>
+  <main>
+    <section class="screen active" id="t-ilha">
+      <h3>Minha Ilha da Tranquilidade</h3>
+      <div class="ilha">
+        <div class="mar">🌊</div>
+        <div class="construcoes" id="construcoes"><span>🏝️</span></div>
+        <div class="msg" id="msgIlha">Complete hábitos para construir sua ilha!</div>
+      </div>
+    </section>
+    <section class="screen" id="t-humor">
+      <h3>Como você está hoje?</h3>
+      <div class="humores" id="humores"></div>
+      <button class="btn" id="btnHumor">Registrar Humor</button>
+    </section>
+    <section class="screen" id="t-pausa">
+      <h3>Pausa & Foco</h3>
+      <div class="respira">
+        <p id="txtRespira">Toque para iniciar a respiração guiada</p>
+        <div class="bolha" id="bolha"></div>
+        <button class="btn" id="btnRespira">Iniciar Respiração</button>
+      </div>
+    </section>
+    <section class="screen" id="t-diario">
+      <h3>Diário Positivo</h3>
+      <div class="diario">
+        <input id="inputDiario" placeholder="Escreva algo bom de hoje..." maxlength="80">
+        <button class="btn" id="btnDiario">Adicionar ao Diário</button>
+        <div class="lista" id="listaDiario"></div>
+      </div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="ilha"><span class="ico">🏝️</span>Ilha</button>
+    <button data-t="humor"><span class="ico">😊</span>Humor</button>
+    <button data-t="pausa"><span class="ico">🧘</span>Pausa</button>
+    <button data-t="diario"><span class="ico">📔</span>Diário</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

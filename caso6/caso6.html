@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookSwap Club</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">📚</div>
+    <h1>BookSwap</h1>
+    <p>Troque livros e colecione cartas!</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <span>📚 BookSwap</span>
+    <span class="badge">🃏 <span id="cartas">0</span> cartas</span>
+  </header>
+  <main>
+    <section class="screen active" id="t-explorar">
+      <h3>Explorar Livros</h3>
+      <div class="grid" id="livros"></div>
+    </section>
+    <section class="screen" id="t-emprestimos">
+      <h3>Meus Empréstimos</h3>
+      <div id="listaEmprestimos"><p class="vazio">Nenhum empréstimo ainda.</p></div>
+    </section>
+    <section class="screen" id="t-album">
+      <h3>Álbum de Cards</h3>
+      <div class="album" id="album"></div>
+    </section>
+    <section class="screen" id="t-perfil">
+      <h3>Perfil Leitor</h3>
+      <div class="perfil">
+        <div class="avatar">📖</div>
+        <p>Nível <span id="nivel">1</span></p>
+        <p>Livros trocados: <span id="trocados">0</span></p>
+        <p>Cartas coletadas: <span id="cartas2">0</span></p>
+      </div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="explorar"><span class="ico">🔍</span>Explorar</button>
+    <button data-t="emprestimos"><span class="ico">📖</span>Empréstimos</button>
+    <button data-t="album"><span class="ico">🃏</span>Álbum</button>
+    <button data-t="perfil"><span class="ico">👤</span>Perfil</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

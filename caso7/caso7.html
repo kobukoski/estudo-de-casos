@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundStage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">🎸</div>
+    <h1>SoundStage</h1>
+    <p>Descubra artistas e monte o festival!</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <span>🎸 SoundStage</span>
+    <span class="badge">🎟️ <span id="hype">0</span> Hype</span>
+  </header>
+  <main>
+    <section class="screen active" id="t-palco">
+      <h3>Palco / Artistas</h3>
+      <div id="listaArtistas"></div>
+    </section>
+    <section class="screen" id="t-batalha">
+      <h3>Batalha de Hits</h3>
+      <div class="batalha" id="batalha">
+        <p>Toque em um artista para dar Hype!</p>
+      </div>
+    </section>
+    <section class="screen" id="t-agenda">
+      <h3>Agenda Shows</h3>
+      <div id="agenda"></div>
+    </section>
+    <section class="screen" id="t-passe">
+      <h3>Meu Passe VIP</h3>
+      <div class="passe">
+        <div class="icone">🎫</div>
+        <p>Backstage Passes: <span id="passes">0</span></p>
+        <p>Artistas com Hype: <span id="hypeTotal">0</span></p>
+      </div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="palco"><span class="ico">🎤</span>Palco</button>
+    <button data-t="batalha"><span class="ico">🎧</span>Batalha</button>
+    <button data-t="agenda"><span class="ico">📅</span>Agenda</button>
+    <button data-t="passe"><span class="ico">🎟️</span>Passe</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+body { background:#FCE7F3; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+.phone { width:400px; max-width:100%; height:760px; max-height:95vh; background:#fff;
+         border-radius:30px; overflow:hidden; position:relative; display:flex; flex-direction:column;
+         box-shadow:0 15px 40px rgba(0,0,0,.3); }
+#splash { position:absolute; inset:0; z-index:100; background:linear-gradient(160deg,#EC4899,#06B6D4,#FACC15);
+          display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+          color:#fff; text-align:center; transition:.5s; }
+#splash.hide { opacity:0; visibility:hidden; }
+#splash .icon { font-size:90px; animation:pula 1s infinite alternate; }
+@keyframes pula { to { transform:translateY(-18px); } }
+#splash h1 { font-size:26px; }
+#splash button { padding:14px 40px; border:none; border-radius:99px; background:#FACC15;
+                 color:#1E293B; font-weight:800; font-size:16px; cursor:pointer; animation:pulsa 1.2s infinite; }
+@keyframes pulsa { 50% { transform:scale(1.08); } }
+header { background:linear-gradient(90deg,#EC4899,#06B6D4); color:#fff; padding:14px;
+         display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+header .badge { background:#FACC15; color:#1E293B; padding:6px 12px; border-radius:99px; font-size:13px; }
+main { flex:1; overflow-y:auto; padding:16px; padding-bottom:90px; }
+.screen { display:none; }
+.screen.active { display:block; }
+h3 { color:#9D174D; margin-bottom:12px; font-size:16px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.card { background:#FDF2F8; border-radius:16px; padding:12px; text-align:center; cursor:pointer;
+        box-shadow:0 4px 12px rgba(0,0,0,.1); transition:.15s; border:2px solid transparent; }
+.card:active { transform:scale(.95); }
+.card.selected { border-color:#EC4899; }
+.card .emoji { font-size:36px; }
+.card .nome { font-size:13px; font-weight:700; color:#374151; margin-top:4px; }
+.card .info { font-size:11px; color:#64748B; }
+.pet-box { background:#FDF2F8; border-radius:20px; padding:20px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+.pet-emoji { font-size:80px; }
+.barra { height:12px; background:#E5E7EB; border-radius:99px; overflow:hidden; margin:12px 0; }
+.barra span { display:block; height:100%; background:linear-gradient(90deg,#EC4899,#FACC15); border-radius:99px; transition:width .4s; }
+.status { font-size:13px; color:#374151; font-weight:600; }
+.acoes { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+.acoes button { padding:14px; border:none; border-radius:14px; background:linear-gradient(90deg,#EC4899,#06B6D4);
+                color:#fff; font-weight:800; font-size:14px; cursor:pointer; }
+.acoes button:active { transform:scale(.95); }
+.card-apadrinhar { background:#FDF2F8; border-radius:20px; padding:20px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+.card-apadrinhar p { font-size:14px; color:#374151; margin-bottom:12px; }
+.btn { width:100%; padding:14px; border:none; border-radius:14px; margin-top:8px;
+       background:linear-gradient(90deg,#EC4899,#06B6D4); color:#fff; font-weight:800;
+       font-size:15px; cursor:pointer; }
+.conquista { background:#FDF2F8; border-radius:14px; padding:12px; margin-bottom:8px;
+             display:flex; align-items:center; gap:10px; box-shadow:0 3px 10px rgba(0,0,0,.06); font-size:13px; }
+.conquista.bloq { opacity:.4; }
+.conquista .emoji { font-size:24px; }
+nav { position:absolute; bottom:0; left:0; right:0; background:#fff; display:flex;
+      border-top:3px solid #FACC15; box-shadow:0 -4px 12px rgba(0,0,0,.1); }
+nav button { flex:1; background:none; border:none; padding:10px 2px; font-size:9px; font-weight:700;
+             color:#9CA3AF; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+nav button .ico { font-size:20px; }
+nav button.active { color:#EC4899; background:#FDF2F8; }

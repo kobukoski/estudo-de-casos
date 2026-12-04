@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakerLab Inventory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">⚙️</div>
+    <h1>MakerLab</h1>
+    <p>Gerencie peças e crie projetos!</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <span>⚙️ MakerLab</span>
+    <span class="badge">⭐ <span id="pontos">0</span> pts</span>
+  </header>
+  <main>
+    <section class="screen active" id="t-estoque">
+      <h3>Estoque de Peças</h3>
+      <div class="grid" id="estoque"></div>
+    </section>
+    <section class="screen" id="t-crafting">
+      <h3>Bancada Crafting</h3>
+      <div class="receita">
+        <p>Monte uma receita clicando nas peças do estoque!</p>
+        <div class="slots" id="slots"><span>Vazio</span></div>
+        <button class="btn" id="btnCraft">Criar Projeto 🔧</button>
+      </div>
+    </section>
+    <section class="screen" id="t-emprestimos">
+      <h3>Meus Empréstimos</h3>
+      <div id="listaEmprestimos"><p class="vazio">Nenhum empréstimo ainda.</p></div>
+    </section>
+    <section class="screen" id="t-ranking">
+      <h3>Ranking Maker</h3>
+      <div id="listaRank"></div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="estoque"><span class="ico">📦</span>Estoque</button>
+    <button data-t="crafting"><span class="ico">🔧</span>Crafting</button>
+    <button data-t="emprestimos"><span class="ico">📋</span>Empréstimos</button>
+    <button data-t="ranking"><span class="ico">🥇</span>Ranking</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

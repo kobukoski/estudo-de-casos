@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BairroExpress</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">🚲</div>
+    <h1>BairroExpress</h1>
+    <p>Entregas rápidas de bike no bairro!</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <span>🚲 BairroExpress</span>
+    <span class="badge">🚴 <span id="pedalPoints">0</span> pts</span>
+  </header>
+  <main>
+    <section class="screen active" id="t-lojas">
+      <h3>Lojas do Bairro</h3>
+      <div id="listaLojas"></div>
+    </section>
+    <section class="screen" id="t-acompanhar">
+      <h3>Acompanhar Entrega</h3>
+      <div class="entrega" id="entrega">
+        <p>Nenhuma entrega em andamento.</p>
+      </div>
+    </section>
+    <section class="screen" id="t-ciclista">
+      <h3>Modo Ciclista</h3>
+      <div class="ciclista">
+        <div class="bike">🚴</div>
+        <p id="statusCiclista">Aceite entregas para ganhar PedalPoints!</p>
+        <button class="btn" id="btnAceitar">Aceitar Entrega</button>
+      </div>
+    </section>
+    <section class="screen" id="t-cupons">
+      <h3>Cupons Pedal</h3>
+      <div id="listaCupons"></div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="lojas"><span class="ico">🏪</span>Lojas</button>
+    <button data-t="acompanhar"><span class="ico">📍</span>Entrega</button>
+    <button data-t="ciclista"><span class="ico">🚴</span>Ciclista</button>
+    <button data-t="cupons"><span class="ico">🎟️</span>Cupons</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CantinaRush</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+  body { background:#FED7AA; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+
+
+  .phone { width:400px; max-width:100%; height:760px; max-height:95vh; background:#FFFBEB;
+           border-radius:30px; overflow:hidden; position:relative; display:flex; flex-direction:column;
+           box-shadow:0 15px 40px rgba(0,0,0,.3); }
+
+  #splash { position:absolute; inset:0; z-index:100; background:linear-gradient(160deg,#EF4444,#F97316,#FACC15);
+            display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+            color:#fff; text-align:center; transition:.5s; }
+  #splash.hide { opacity:0; visibility:hidden; }
+  #splash .icon { font-size:90px; animation:sobe 1s infinite alternate; }
+  @keyframes sobe { to { transform:translateY(-15px); } }
+  #splash h1 { font-size:28px; }
+  #splash button { padding:14px 40px; border:none; border-radius:99px; background:#FACC15;
+                   color:#7F1D1D; font-weight:800; font-size:16px; cursor:pointer; animation:pulsa 1.2s infinite; }
+  @keyframes pulsa { 50% { transform:scale(1.08); } }
+
+  header { background:linear-gradient(90deg,#EF4444,#F97316); color:#fff; padding:14px;
+           display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  header .coins { background:#FACC15; color:#7F1D1D; padding:6px 12px; border-radius:99px; font-size:13px; }
+
+  main { flex:1; overflow-y:auto; padding:16px; padding-bottom:90px; }
+  .screen { display:none; }
+  .screen.active { display:block; }
+  h3 { color:#7F1D1D; margin-bottom:12px; font-size:16px; }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .card { background:#fff; border-radius:16px; padding:10px; text-align:center; cursor:pointer;
+          box-shadow:0 4px 12px rgba(0,0,0,.1); transition:.15s; border:2px solid transparent; }
+  .card:active { transform:scale(.95); }
+  .card.selected { border-color:#F97316; background:#FFF7ED; }
+  .card .emoji { font-size:32px; }
+  .card .nome { font-size:13px; font-weight:700; color:#374151; margin-top:4px; }
+  .card .preco { font-size:13px; font-weight:800; color:#EF4444; }
+
+  .btn { width:100%; padding:14px; border:none; border-radius:14px; margin-top:14px;
+         background:linear-gradient(90deg,#EF4444,#F97316); color:#fff; font-weight:800;
+         font-size:15px; cursor:pointer; }
+  .btn:active { transform:scale(.97); }
+
+  .resumo { background:#fff; border-radius:16px; padding:12px; margin-top:12px; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+  .resumo p { font-size:14px; color:#374151; padding:4px 0; }
+  .resumo .total { font-weight:800; color:#7F1D1D; border-top:2px solid #FACC15; margin-top:8px; padding-top:8px; }
+
+  .ticket { background:#fff; border:3px dashed #F97316; border-radius:20px; padding:20px;
+            text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+  .ticket .senha { font-size:42px; font-weight:900; margin:10px 0; }
+  .ticket .timer { font-size:28px; font-weight:900; color:#F97316; margin:10px 0; }
+
+  .figs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .fig { aspect-ratio:1; background:#fff; border-radius:14px; display:flex; align-items:center;
+         justify-content:center; font-size:28px; opacity:.3; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+  .fig.ok { opacity:1; background:#FEF9C3; border:2px solid #FACC15; }
+
+  nav { position:absolute; bottom:0; left:0; right:0; background:#fff; display:flex;
+        border-top:3px solid #FACC15; box-shadow:0 -4px 12px rgba(0,0,0,.1); }
+  nav button { flex:1; background:none; border:none; padding:10px 4px; font-size:11px; font-weight:700;
+               color:#9CA3AF; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  nav button .ico { font-size:20px; }
+  nav button.active { color:#EF4444; background:#FEF2F2; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div id="splash">
+    <div class="icon">🍔</div>
+    <h1>CantinaRush</h1>
+    <p>Peça sem fila!</p>
+    <button id="btnStart">Começar</button>
+  </div>
+
+  <header>
+    <span>🍔 CantinaRush</span>
+    <span class="coins">🪙 <span id="moedas">0</span></span>
+  </header>
+
+  <main>
+
+    <section class="screen active" id="t-cardapio">
+      <h3>Cardápio</h3>
+      <div class="grid" id="menu"></div>
+    </section>
+
+    <section class="screen" id="t-combo">
+      <h3>Meu Combo</h3>
+      <div class="resumo" id="resumo"><p>Nenhum item selecionado.</p></div>
+      <button class="btn" id="btnPedido">Agendar Pedido 🚀</button>
+    </section>
+
+    <section class="screen" id="t-senha">
+      <h3>Minha Senha</h3>
+      <div id="areaSenha"><p>Você ainda não fez pedido.</p></div>
+    </section>
+
+    <section class="screen" id="t-clube">
+      <h3>Clube FomeCoins</h3>
+      <div class="figs" id="figs"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-t="cardapio"><span class="ico">📋</span>Cardápio</button>
+    <button data-t="combo"><span class="ico">🧺</span>Combo</button>
+    <button data-t="senha"><span class="ico">🎟️</span>Senha</button>
+    <button data-t="clube"><span class="ico">🪙</span>Clube</button>
+  </nav>
+
+</div>
+
+<script>
+  const itens = [
+    { nome:'X-Burguer', emoji:'🍔', preco:12 },
+    { nome:'Coxinha', emoji:'🍗', preco:6.5 },
+    { nome:'Pastel', emoji:'🥟', preco:7 },
+    { nome:'Suco', emoji:'🍊', preco:5 },
+    { nome:'Refri', emoji:'🥤', preco:4.5 },
+    { nome:'Brownie', emoji:'🍫', preco:6 }
+  ];
+
+  let combo = [];
+  let moedas = 0;
+  let pedidos = 0;
+
+  document.getElementById('btnStart').onclick = () => {
+    document.getElementById('splash').classList.add('hide');
+  };
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('t-' + btn.dataset.t).classList.add('active');
+    };
+  });
+
+  const menu = document.getElementById('menu');
+  itens.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<div class="emoji">${item.emoji}</div>
+                      <div class="nome">${item.nome}</div>
+                      <div class="preco">R$ ${item.preco.toFixed(2).replace('.',',')}</div>`;
+    card.onclick = () => {
+      if (combo.some(c => c.nome === item.nome)) return alert('Já está no combo!');
+      combo.push(item);
+      atualizarCombo();
+      card.classList.add('selected');
+    };
+    menu.appendChild(card);
+  });
+
+  function atualizarCombo() {
+    const resumo = document.getElementById('resumo');
+    if (combo.length === 0) {
+      resumo.innerHTML = '<p>Nenhum item selecionado.</p>';
+      return;
+    }
+    let total = 0;
+    let html = '';
+    combo.forEach(item => {
+      total += item.preco;
+      html += `<p>${item.emoji} ${item.nome} — R$ ${item.preco.toFixed(2).replace('.',',')}</p>`;
+    });
+    html += `<p class="total">Total: R$ ${total.toFixed(2).replace('.',',')}</p>`;
+    resumo.innerHTML = html;
+  }
+
+  document.getElementById('btnPedido').onclick = () => {
+    if (combo.length === 0) return alert('Monte seu combo primeiro!');
+
+    let total = combo.reduce((s, i) => s + i.preco, 0);
+    moedas += Math.round(total);
+    pedidos++;
+    document.getElementById('moedas').textContent = moedas;
+
+    const letra = 'ABCD'[Math.floor(Math.random()*4)];
+    const num = Math.floor(Math.random()*90) + 10;
+    const cor = ['#EF4444','#F97316','#10B981','#3B82F6'][Math.floor(Math.random()*4)];
+
+    document.getElementById('areaSenha').innerHTML = `
+      <div class="ticket">
+        <div>Senha de Retirada</div>
+        <div class="senha" style="color:${cor}">${letra}-${num}</div>
+        <div class="timer" id="timer">12:00</div>
+        <div>Total: R$ ${total.toFixed(2).replace('.',',')}</div>
+        <div>+${Math.round(total)} FomeCoins 🪙</div>
+      </div>`;
+
+    let seg = 12 * 60;
+    clearInterval(window._timer);
+    window._timer = setInterval(() => {
+      seg--;
+      if (seg < 0) return clearInterval(window._timer);
+      const m = Math.floor(seg/60), s = seg%60;
+      const el = document.getElementById('timer');
+      if (el) el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }, 1000);
+
+    combo = [];
+    atualizarCombo();
+    document.querySelectorAll('#menu .card').forEach(c => c.classList.remove('selected'));
+
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelector('nav button[data-t="senha"]').classList.add('active');
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('t-senha').classList.add('active');
+  };
+
+  function atualizarFigs() {
+    const figs = document.getElementById('figs');
+    figs.innerHTML = '';
+    for (let i = 1; i <= 6; i++) {
+      const f = document.createElement('div');
+      f.className = 'fig' + (i <= pedidos ? ' ok' : '');
+      f.textContent = '⭐';
+      figs.appendChild(f);
+    }
+  }
+  atualizarFigs();
+  document.querySelector('nav button[data-t="clube"]').addEventListener('click', atualizarFigs);
+</script>
+</body>
+</html>

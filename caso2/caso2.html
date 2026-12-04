@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyQuest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">⚔️</div>
+    <h1>StudyQuest</h1>
+    <p>Derrote os chefões antes das provas!</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <div>❤️ HP <span id="hpTxt">100</span>/100 | ✨ XP <span id="xpTxt">0</span>/100</div>
+    <div class="barra hp"><span id="hpBar" style="width:100%"></span></div>
+    <div class="barra xp"><span id="xpBar" style="width:0%"></span></div>
+  </header>
+  <main>
+    <section class="screen active" id="t-mapa">
+      <h3>Mapa de Missões</h3>
+      <div id="listaMissoes"></div>
+    </section>
+    <section class="screen" id="t-quiz">
+      <h3>Batalha Quiz</h3>
+      <div id="areaQuiz"><div class="quiz"><p class="pergunta">Escolha uma missão no Mapa! ⚔️</p></div></div>
+    </section>
+    <section class="screen" id="t-medalhas">
+      <h3>Minhas Medalhas</h3>
+      <div id="listaMedalhas"></div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="mapa"><span class="ico">🗺️</span>Missões</button>
+    <button data-t="quiz"><span class="ico">⚔️</span>Batalha</button>
+    <button data-t="medalhas"><span class="ico">🏅</span>Medalhas</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

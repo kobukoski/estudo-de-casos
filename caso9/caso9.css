@@ -1,0 +1,46 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+body { background:#F8FAFC; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+.phone { width:400px; max-width:100%; height:760px; max-height:95vh; background:#fff;
+         border-radius:30px; overflow:hidden; position:relative; display:flex; flex-direction:column;
+         box-shadow:0 15px 40px rgba(0,0,0,.3); }
+#splash { position:absolute; inset:0; z-index:100; background:linear-gradient(160deg,#84CC16,#2563EB,#EAB308);
+          display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+          color:#fff; text-align:center; transition:.5s; }
+#splash.hide { opacity:0; visibility:hidden; }
+#splash .icon { font-size:90px; animation:pedala 1s infinite alternate; }
+@keyframes pedala { to { transform:translateX(20px); } }
+#splash h1 { font-size:26px; }
+#splash button { padding:14px 40px; border:none; border-radius:99px; background:#EAB308;
+                 color:#1E293B; font-weight:800; font-size:16px; cursor:pointer; animation:pulsa 1.2s infinite; }
+@keyframes pulsa { 50% { transform:scale(1.08); } }
+header { background:linear-gradient(90deg,#84CC16,#2563EB); color:#fff; padding:14px;
+         display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+header .badge { background:#EAB308; color:#1E293B; padding:6px 12px; border-radius:99px; font-size:13px; }
+main { flex:1; overflow-y:auto; padding:16px; padding-bottom:90px; }
+.screen { display:none; }
+.screen.active { display:block; }
+h3 { color:#1E3A8A; margin-bottom:12px; font-size:16px; }
+.loja { background:#F1F5F9; border-radius:14px; padding:12px; margin-bottom:8px;
+        display:flex; align-items:center; gap:10px; box-shadow:0 3px 10px rgba(0,0,0,.06); cursor:pointer; }
+.loja:active { transform:scale(.97); }
+.loja .emoji { font-size:26px; }
+.loja .info { flex:1; font-size:13px; font-weight:700; color:#1E293B; }
+.loja .info small { display:block; font-size:11px; color:#64748B; font-weight:600; }
+.entrega { background:#F1F5F9; border-radius:16px; padding:16px; text-align:center; }
+.barra-entrega { height:14px; background:#E5E7EB; border-radius:99px; overflow:hidden; margin:12px 0; }
+.barra-entrega span { display:block; height:100%; width:0; background:linear-gradient(90deg,#84CC16,#2563EB); border-radius:99px; transition:width .4s; }
+.ciclista { background:#F1F5F9; border-radius:16px; padding:20px; text-align:center; }
+.ciclista .bike { font-size:60px; animation:pedala 1s infinite alternate; }
+.ciclista p { font-size:13px; color:#374151; margin:10px 0; }
+.btn { width:100%; padding:14px; border:none; border-radius:14px; margin-top:14px;
+       background:linear-gradient(90deg,#84CC16,#2563EB); color:#fff; font-weight:800;
+       font-size:15px; cursor:pointer; }
+.cupom { background:#F1F5F9; border-radius:14px; padding:12px; margin-bottom:8px;
+         display:flex; align-items:center; gap:10px; box-shadow:0 3px 10px rgba(0,0,0,.06); font-size:13px; }
+.cupom .emoji { font-size:24px; }
+nav { position:absolute; bottom:0; left:0; right:0; background:#fff; display:flex;
+      border-top:3px solid #EAB308; box-shadow:0 -4px 12px rgba(0,0,0,.1); }
+nav button { flex:1; background:none; border:none; padding:10px 2px; font-size:9px; font-weight:700;
+             color:#9CA3AF; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+nav button .ico { font-size:20px; }
+nav button.active { color:#2563EB; background:#EFF6FF; }

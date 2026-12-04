@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArenaEsports</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div id="splash">
+    <div class="icon">🏆</div>
+    <h1>ArenaEsports</h1>
+    <p>Interclasse de Futsal ao Vivo</p>
+    <button id="btnStart">Começar</button>
+  </div>
+  <header>
+    <div class="placar">
+      <div class="time"><span class="escudo">🦁</span>1º Ano A</div>
+      <div class="x"><span id="golsA">0</span> x <span id="golsB">0</span></div>
+      <div class="time"><span class="escudo">🦅</span>2º Ano B</div>
+    </div>
+    <small>● AO VIVO — FINAL INTERCLASSE</small>
+  </header>
+  <main>
+    <section class="screen active" id="t-jogos">
+      <h3>Jogos de Hoje</h3>
+      <div id="listaJogos"></div>
+    </section>
+    <section class="screen" id="t-chave">
+      <h3>Chaveamento</h3>
+      <div class="fase"><h4>Semifinais</h4>
+        <div class="confronto-linha"><span>🦁 1º Ano A</span><span class="vencedor">3 x 1</span><span>🐺 3º Ano C</span></div>
+        <div class="confronto-linha"><span>🦅 2º Ano B</span><span class="vencedor">2 x 0</span><span>🐉 1º Ano D</span></div>
+      </div>
+      <div class="fase"><h4>Final</h4>
+        <div class="confronto-linha"><span>🦁 1º Ano A</span><span>vs</span><span>🦅 2º Ano B</span></div>
+      </div>
+    </section>
+    <section class="screen" id="t-palpites">
+      <h3>Bolão da Torcida</h3>
+      <div class="palpite"><p>Quem vence a Final?</p>
+        <div class="opcoes"><button data-p="A">🦁 1º Ano A</button><button data-p="B">🦅 2º Ano B</button></div>
+      </div>
+      <div class="palpite"><p>Quantos gols no total?</p>
+        <div class="opcoes"><button data-p="menos">Menos de 3</button><button data-p="mais">3 ou mais</button></div>
+      </div>
+      <button class="btn" id="btnPalpite">Enviar Palpite 🎯</button>
+    </section>
+    <section class="screen" id="t-ranking">
+      <h3>Ranking MVP</h3>
+      <div id="listaRank"></div>
+    </section>
+  </main>
+  <nav>
+    <button class="active" data-t="jogos"><span class="ico">⚽</span>Jogos</button>
+    <button data-t="chave"><span class="ico">🏆</span>Chave</button>
+    <button data-t="palpites"><span class="ico">🎯</span>Palpites</button>
+    <button data-t="ranking"><span class="ico">🥇</span>Ranking</button>
+  </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
